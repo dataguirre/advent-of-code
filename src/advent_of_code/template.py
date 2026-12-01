@@ -1,7 +1,5 @@
-# Paste the example from the puzzle page, then fill in the expected answers.
-# If part 2 uses a different example, add EXAMPLE2 = """..."""
-EXAMPLE = """
-"""
+# Paste the example into data/dayNN_example.txt, then fill in the expected answers.
+# If part 2 uses a different example, put it in data/dayNN_example2.txt
 EXPECTED1 = None
 EXPECTED2 = None
 

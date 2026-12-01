@@ -4,7 +4,8 @@ Silly me, I deleted my previous repository and couldn't recover it. This is my n
 
 ```bash
 uv run aoc new        # creates today's solution and downloads the input
-# paste the example and expected answer into 2026/dayNN.py, then write part1
+# paste the example into 2026/data/dayNN_example.txt,
+# set EXPECTED1 in 2026/dayNN.py, then write part1
 uv run aoc run        # checks the example, then solves your input
 ```
 
@@ -31,5 +32,6 @@ Without it, `aoc new` creates an empty file in `2026/data/` for you to paste int
 ```
 2026/day01.py            your solutions
 2026/data/day01.txt      your inputs (git-ignored)
+2026/data/day01_example.txt    examples (git-ignored; day01_example2.txt if part 2 differs)
 src/advent_of_code/      the aoc command and the template for new days
 ```

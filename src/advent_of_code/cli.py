@@ -41,6 +41,16 @@ def latest_day(year: int) -> int:
     return max(days)
 
 
+def example_path(year: int, day: int, part: int = 1) -> Path:
+    suffix = "" if part == 1 else str(part)
+    return ROOT / str(year) / "data" / f"day{day:02}_example{suffix}.txt"
+
+
+def read_text(path: Path) -> str:
+    """File contents without trailing newlines, or "" if the file is missing."""
+    return path.read_text().rstrip("\n") if path.exists() else ""
+
+
 def session_token() -> str | None:
     if token := os.environ.get("AOC_SESSION"):
         return token.strip()
@@ -86,6 +96,9 @@ def new(year: int, day: int) -> None:
         path.write_text(TEMPLATE.read_text())
         print(f"Created {path.relative_to(ROOT)}")
     fetch_input(year, day)
+    example = example_path(year, day)
+    example.touch()
+    print(f"Paste the example into {example.relative_to(ROOT)}")
     print(f"Puzzle: https://adventofcode.com/{year}/day/{day}")
 
 
@@ -104,19 +117,20 @@ def run(year: int, day: int, example_only: bool) -> None:
         sys.exit(f"{path.relative_to(ROOT)} not found. Run: uv run aoc new {day}")
     solution = load(path)
     file = input_path(year, day)
-    data = file.read_text().rstrip("\n") if file.exists() else ""
+    data = read_text(file)
 
     print(f"--- {year} day {day} ---")
     failed = False
     for part in (1, 2):
         solve = getattr(solution, f"part{part}")
-        example = getattr(solution, f"EXAMPLE{part}", None) or getattr(
-            solution, "EXAMPLE", ""
+        # Part 2 reuses the first example unless it has its own file.
+        example = read_text(example_path(year, day, part)) or read_text(
+            example_path(year, day)
         )
         expected = getattr(solution, f"EXPECTED{part}", None)
 
         if example.strip() and expected is not None:
-            answer = solve(example.strip("\n"))
+            answer = solve(example)
             if str(answer) == str(expected):
                 print(f"part {part} example: ok ({answer})")
             else:
