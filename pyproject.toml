@@ -1,0 +1,19 @@
+[project]
+name = "advent-of-code"
+version = "0.1.0"
+description = "Advent of Code solutions"
+readme = "README.md"
+authors = [
+    { name = "Daniel Aguirre", email = "danielaguirre722@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "ipython>=9.19.1",
+]
+
+[project.scripts]
+aoc = "advent_of_code.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"

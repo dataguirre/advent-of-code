@@ -1,0 +1,9 @@
+# Your login cookie: never commit it
+.session
+
+# Puzzle inputs (Advent of Code asks people not to share them)
+*/data/
+
+__pycache__/
+.venv/
+*~

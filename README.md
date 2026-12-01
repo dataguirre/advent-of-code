@@ -1,0 +1,35 @@
+# Advent of Code
+
+## Daily workflow
+
+```bash
+uv run aoc new        # creates today's solution and downloads the input
+# paste the example and expected answer into 2026/dayNN.py, then write part1
+uv run aoc run        # checks the example, then solves your input
+```
+
+| Command                 | What it does                      |
+| ----------------------- | --------------------------------- |
+| `uv run aoc new 3`      | Set up day 3                      |
+| `uv run aoc run 3`      | Run day 3                         |
+| `uv run aoc run -e`     | Run only the examples             |
+| `uv run aoc new 3 -y 2025` | Work on another year           |
+
+If an example fails, the real input is skipped for that part.
+
+## Automatic input download (optional, one-time setup)
+
+1. Log in at <https://adventofcode.com>.
+2. Open the browser dev tools (F12), then Storage / Application > Cookies.
+3. Copy the value of the `session` cookie into a file named `.session` in this
+   folder. It is git-ignored. Treat it like a password.
+
+Without it, `aoc new` creates an empty file in `2026/data/` for you to paste into.
+
+## Layout
+
+```
+2026/day01.py            your solutions
+2026/data/day01.txt      your inputs (git-ignored)
+src/advent_of_code/      the aoc command and the template for new days
+```
