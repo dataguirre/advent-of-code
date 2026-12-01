@@ -1,5 +1,5 @@
 # Advent of Code
-Silly me, I deleted my previous repository and couldn't recover it. This is my new repository where Claude helped me setup things pretty quick. Ofc, not using AI for solving the puzzles :-)
+Silly me, I deleted my previous repository and couldn't recover it. This is my new repository where Claude helped me setup things pretty quick, with a cool workflow ngl. Ofc, not using AI for solving the puzzles :-)
 ## Daily workflow
 
 ```bash
