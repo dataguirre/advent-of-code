@@ -1,7 +1,7 @@
 # Advent of Code
 Silly me. I deleted my previous repository and couldn't recover it. This is my new one. Claude helped me set up things pretty quick, with a cool workflow ngl. Ofc, not using AI for solving the puzzles :-) 
 
-Here are my records from the years so far. I'm planning to go back and finish them all, if time ever allows.
+Here are my records from the years so far. I'm planning to go back and finish them all, if time (or my questionable skills) ever allows.
 <div align="center"><img width="365" height="443" alt="image" src="https://github.com/user-attachments/assets/4f80d0ee-6dd4-4edc-814a-5e4fd5b83635" />
 </div>
 
