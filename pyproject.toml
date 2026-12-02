@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "ipdb>=0.13.13",
     "ipython>=9.19.1",
     "jedi-language-server>=0.47.0",
     "ruff>=0.17.6",
