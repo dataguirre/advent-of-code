@@ -36,8 +36,9 @@ def part2(data: str):
 
 # Solution in O(n). Took more time than expected :'(
 def part2(data: str):
-    input_colors = set(chr_ for chr_ in parse(data))
+    program = parse(data)[0]
+    input_colors = set(chr_ for chr_ in program)
     steps = {"r": 0, "v": 1, "b": 2, "g": 3, "y": 4, "o": 5}
-    max_step = max(steps[chr_] for chr_ in colors)
-    return 6*len(lines[0])-max_step
+    max_step = max(steps[chr_] for chr_ in input_colors)
+    return 6*len(program)-max_step
 
