@@ -43,3 +43,8 @@ def part2(data: str):
     steps = {"r": 0, "v": 1, "b": 2, "g": 3, "y": 4, "o": 5}
     max_step = max(steps[chr_] for chr_ in input_colors)
     return 6 * len(program) - max_step
+
+# Solution in O(1) xd
+def part2_xd(data: str):
+    program = parse(data)[0]
+    return f"The answer is one of these xd: {[6*len(program), 6*len(program) - 1, 6*len(program) - 2, 6*len(program) - 3, 6*len(program) - 4, 6*len(program) - 5]}"
