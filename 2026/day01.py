@@ -8,21 +8,22 @@ def parse(data: str) -> list[str]:
     return data.splitlines()
 
 
+from collections import Counter
+
+
 def part1(data: str):
-    lines = parse(data)    
-    from collections import Counter
+    lines = parse(data)
     counter = Counter(lines)
     result = 1
     for num, _ in counter.most_common()[:3]:
-        result*=int(num)
+        result *= int(num)
     return result
 
 
 def part2(data: str):
-    lines = parse(data)    
-    from collections import Counter
+    lines = parse(data)
     counter = Counter(lines)
     result = 1
     for num, _ in counter.most_common()[-3:]:
-        result*=int(num)
+        result *= int(num)
     return result

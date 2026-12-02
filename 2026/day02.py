@@ -8,15 +8,17 @@ def parse(data: str) -> list[str]:
     return data.splitlines()
 
 
+from itertools import cycle
+
+
 def part1(data: str):
     lines = parse(data)
     program = iter(lines[0])
     next_waypoint = next(program)
-    from itertools import cycle
     c = 0
     t = 0
     for waypoint in cycle("oygbvr"):
-        c+=1
+        c += 1
         if waypoint == next_waypoint:
             t += c
             c = 0
@@ -25,20 +27,19 @@ def part1(data: str):
             break
     return t
 
+
 # Solution in O(nlogn)
 def part2(data: str):
     lines = parse(data)
     weights = {"r": 6, "v": 5, "b": 4, "g": 3, "y": 2, "o": 1}
-    arranged_program = "".join(sorted(lines[0],
-                              key=lambda x: weights[x],
-                              reverse=True))
+    arranged_program = "".join(sorted(lines[0], key=lambda x: weights[x], reverse=True))
     return part1(arranged_program)
+
 
 # Solution in O(n). Took more time than expected :'(
 def part2(data: str):
     program = parse(data)[0]
-    input_colors = set(chr_ for chr_ in program)
+    input_colors = set(program)
     steps = {"r": 0, "v": 1, "b": 2, "g": 3, "y": 4, "o": 5}
     max_step = max(steps[chr_] for chr_ in input_colors)
-    return 6*len(program)-max_step
-
+    return 6 * len(program) - max_step
