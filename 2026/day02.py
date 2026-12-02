@@ -34,3 +34,10 @@ def part2(data: str):
                               reverse=True))
     return part1(arranged_program)
 
+# Solution in O(n). Took more time than expected :'(
+def part2(data: str):
+    input_colors = set(chr_ for chr_ in parse(data))
+    steps = {"r": 0, "v": 1, "b": 2, "g": 3, "y": 4, "o": 5}
+    max_step = max(steps[chr_] for chr_ in colors)
+    return 6*len(lines[0])-max_step
+
