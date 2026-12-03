@@ -14,6 +14,7 @@ def is_tree(lines, row, col):
     except:
         return False
 
+
 # For part 1
 def is_square(lines, row, col, offset):
     tree = is_tree(lines, row, col)
@@ -21,6 +22,7 @@ def is_square(lines, row, col, offset):
     tree_diag = is_tree(lines, row + offset, col + offset)
     tree_right = is_tree(lines, row, col + offset)
     return tree and tree_right and tree_diag and tree_down
+
 
 # For part 2, just the rotaition until offset, then it is the same square...
 def is_square_any_rot(lines, row, col, offset):
@@ -42,6 +44,7 @@ def part1(data: str, fn_count_squares=is_square):
             for offset in range(1, len(lines[0])):
                 squares += fn_count_squares(lines, row, col, offset)
     return squares
+
 
 def part2(data: str):
     return part1(data, fn_count_squares=is_square_any_rot)
