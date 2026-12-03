@@ -42,8 +42,6 @@ def part1(data: str, fn_count_squares=is_square):
     squares = 0
     for row in range(len(lines)):
         for col in range(len(lines[0])):
-            if lines[row][col] == ".":
-                continue
             for offset in range(1, len(lines[0])):
                 squares += fn_count_squares(lines, row, col, offset)
     return squares
