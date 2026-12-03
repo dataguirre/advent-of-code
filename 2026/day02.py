@@ -29,7 +29,7 @@ def part1(data: str):
     return t
 
 
-# Time spent: ~2m (O(nlogn)) But didn't submit
+# Time spent: ~2m (O(nlogn))
 def part2(data: str):
     lines = parse(data)
     weights = {"r": 6, "v": 5, "b": 4, "g": 3, "y": 2, "o": 1}
@@ -37,7 +37,7 @@ def part2(data: str):
     return part1(arranged_program)
 
 
-# 1h < Time spent < 2h  (O(n)). Took more time than expected :'(. After 40min trying this, did the O(nlogn) solution...
+# 1h < Time spent < 2h  (O(n)). Took more time than expected :'(. After 40min trying this, sent the O(nlogn) solution
 def part2(data: str):
     program = parse(data)[0]
     input_colors = set(program)
