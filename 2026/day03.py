@@ -36,6 +36,7 @@ def is_square_any_rot(lines, row, col, offset):
     return squares_in_any_rot
 
 
+# Time spent: 23m
 def part1(data: str, fn_count_squares=is_square):
     lines = parse(data)
     squares = 0
@@ -46,5 +47,6 @@ def part1(data: str, fn_count_squares=is_square):
     return squares
 
 
+# Time spent: 42m
 def part2(data: str):
     return part1(data, fn_count_squares=is_square_any_rot)

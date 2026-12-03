@@ -11,6 +11,7 @@ def parse(data: str) -> list[str]:
 from collections import Counter
 
 
+# Time spent: 5m (O(nlogn))
 def part1(data: str):
     lines = parse(data)
     counter = Counter(lines)
@@ -20,6 +21,7 @@ def part1(data: str):
     return result
 
 
+# Time spent: ~2m (O(nlogn))
 def part2(data: str):
     lines = parse(data)
     counter = Counter(lines)
