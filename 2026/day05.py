@@ -16,7 +16,7 @@ import itertools
 # Time spent (28min)
 # Could've refactored this and have everything in terms of second approach
 # but keeping it to remind me its very important to read carefully.
-def part1(data: str):
+def part1(data: str) -> int:
     lines = parse(data)
     buttons = lines[0].replace("[", "").replace("]", "").split(" ")
     numbers_visited = {0}
@@ -28,7 +28,7 @@ def part1(data: str):
     return sum(numbers_visited)
 
 
-def calculate(number, button):
+def calculate(number: int, button: str) -> int:
     if "*" in button:
         number *= int(button[1:])
     elif "/" in button:
@@ -43,8 +43,7 @@ def calculate(number, button):
         number = str(number).replace(*button.split("->"))
     else:
         number = str(number) + button
-    number = int(number)
-    return number
+    return int(number)
 
 
 # %%
@@ -54,7 +53,7 @@ from collections import deque
 
 # Time spent: 1h. I already knew the approach, but I forgot to do
 # "math.floor" or "//" to the "/" button :'D. READ the instructions!!!!
-def part2(data: str):
+def part2(data: str) -> int:
     lines = parse(data)
     buttons = lines[0].replace("[", "").replace("]", "").split(" ")
     numbers_visited = {0}
@@ -69,24 +68,24 @@ def part2(data: str):
     return sum(numbers_visited)
 
 
-def calculate2(current, button):
+def calculate2(number: int, button: str) -> int:
     if "*" in button:
-        candidate = current * int(button[1:])
+        candidate = number * int(button[1:])
     elif "/" in button:
         # Incredible... "//" instead of "/"...
-        candidate = current // int(button[1:])
+        candidate = number // int(button[1:])
     elif "oct" in button:
-        candidate = oct(current)[2:]
+        candidate = oct(number)[2:]
     elif "bksp" in button:
-        candidate = str(current)[:-1]
+        candidate = str(number)[:-1]
         candidate = candidate if len(candidate) else 0
     elif "->" in button:
-        candidate = str(current).replace(*button.split("->"))
+        candidate = str(number).replace(*button.split("->"))
     else:
-        candidate = str(current) + button
+        candidate = str(number) + button
 
     if len(str(candidate)) <= 4:
-        current = candidate
+        number = candidate
 
-    current = int(current)
-    return current
+    number = int(number)
+    return number
