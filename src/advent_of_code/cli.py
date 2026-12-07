@@ -111,7 +111,9 @@ def load(path: Path):
     return module
 
 
-def run(year: int, day: int, example_only: bool) -> None:
+def run(
+    year: int, day: int, example_only: bool, input_only: bool = False, parts=(1, 2)
+) -> None:
     path = solution_path(year, day)
     if not path.exists():
         sys.exit(f"{path.relative_to(ROOT)} not found. Run: uv run aoc new {day}")
@@ -121,7 +123,7 @@ def run(year: int, day: int, example_only: bool) -> None:
 
     print(f"--- {year} day {day} ---")
     failed = False
-    for part in (1, 2):
+    for part in parts:
         solve = getattr(solution, f"part{part}")
         # Part 2 reuses the first example unless it has its own file.
         example = read_text(example_path(year, day, part)) or read_text(
@@ -129,7 +131,9 @@ def run(year: int, day: int, example_only: bool) -> None:
         )
         expected = getattr(solution, f"EXPECTED{part}", None)
 
-        if example.strip() and expected is not None:
+        if input_only:
+            pass
+        elif example.strip() and expected is not None:
             answer = solve(example)
             if str(answer) == str(expected):
                 print(f"part {part} example: ok ({answer})")
@@ -169,7 +173,14 @@ def main() -> None:
         command.add_argument("day", type=int, nargs="?", choices=range(1, 26), metavar="day")
         command.add_argument("-y", "--year", type=int, default=default_year())
         if name == "run":
-            command.add_argument("-e", "--example", action="store_true", help="examples only")
+            only = command.add_mutually_exclusive_group()
+            only.add_argument("-e", "--example", action="store_true", help="examples only")
+            only.add_argument(
+                "-i", "--input", action="store_true", help="skip examples, real input only"
+            )
+            command.add_argument(
+                "-p", "--part", type=int, choices=(1, 2), help="run only this part"
+            )
     args = parser.parse_args()
 
     if args.command == "new":
@@ -181,4 +192,5 @@ def main() -> None:
             day = today.day
         new(args.year, day)
     else:
-        run(args.year, args.day or latest_day(args.year), args.example)
+        parts = (args.part,) if args.part else (1, 2)
+        run(args.year, args.day or latest_day(args.year), args.example, args.input, parts)

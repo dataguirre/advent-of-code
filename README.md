@@ -19,6 +19,9 @@ uv run aoc run        # checks the example, then solves your input
 | `uv run aoc new 3`      | Set up day 3                      |
 | `uv run aoc run 3`      | Run day 3                         |
 | `uv run aoc run -e`     | Run only the examples             |
+| `uv run aoc run -i`     | Skip the examples, run only your input |
+| `uv run aoc run -p 2`   | Run only part 2                   |
+| `uv run aoc run 6 -p 2 -i` | Only part 2 of day 6, input only |
 | `uv run aoc new 3 -y 2025` | Work on another year           |
 
 If an example fails, the real input is skipped for that part.
